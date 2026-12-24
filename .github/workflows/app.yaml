@@ -83,7 +83,7 @@ jobs:
           image-ref: rohandevsecopsacr.azurecr.io/web:${{ github.sha }}
           severity: HIGH,CRITICAL
           exit-code: '1'
-          ignor-unfixed: true
+          ignore-unfixed: true
 
       - name: Push image
         run: docker push rohandevsecopsacr.azurecr.io/web:${{ github.sha }}
