@@ -96,6 +96,27 @@ jobs:
           DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' rohandevsecopsacr.azurecr.io/web:${{ github.sha }})
           cosign sign --yes "$DIGEST"
 
+  update-gitops:
+    needs: build-push
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Get GitOps token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.GITOPS_APP_ID }}
+          private-key: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+          owner: Rohan-Kar
+          repositories: devsecops-gitops
+
+      - name: Checkout GitOps repo
+        uses: actions/checkout@v4
+        with:
+          repository: Rohan-Kar/devsecops-gitops
+          token: ${{ steps.app-token.outputs.token }}
+
       - name: Update image tag
         run: |
           sed -i "s|image: rohandevsecopsacr.azurecr.io/web:.*|image: rohandevsecopsacr.azurecr.io/web:${GITHUB_SHA}|" apps/web/deployment.yaml
