@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: rohandevsecopsacr.azurecr.io/web:2dc8cec662251b856b0d13b72ba88b6b21686aad
+          image: rohandevsecopsacr.azurecr.io/web:35bc31055c7616ff94a7f83130512ec0f3308b76
           ports:
             - containerPort: 8000
           securityContext:
