@@ -35,7 +35,6 @@ jobs:
           scan-type: fs
           scan-ref: services/web
           severity: HIGH,CRITICAL
-          ignor-unfixed: true
           exit-code: '1'
 
       - name: Semgrep scan
@@ -84,6 +83,7 @@ jobs:
           image-ref: rohandevsecopsacr.azurecr.io/web:${{ github.sha }}
           severity: HIGH,CRITICAL
           exit-code: '1'
+          ignor-unfixed: true
 
       - name: Push image
         run: docker push rohandevsecopsacr.azurecr.io/web:${{ github.sha }}
