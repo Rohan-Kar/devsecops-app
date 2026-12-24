@@ -96,4 +96,10 @@ jobs:
           DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' rohandevsecopsacr.azurecr.io/web:${{ github.sha }})
           cosign sign --yes "$DIGEST"
 
-          
+      - name: Update image tag
+        run: |
+          sed -i "s|image: rohandevsecopsacr.azurecr.io/web:.*|image: rohandevsecopsacr.azurecr.io/web:${GITHUB_SHA}|" apps/web/deployment.yaml
+          git config user.name "rohan-gitops-writer[bot]"
+          git config user.email "rohan-gitops-writer[bot]@users.noreply.github.com"
+          git commit -am "Deploy web ${GITHUB_SHA}"
+          git push
