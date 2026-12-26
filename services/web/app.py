@@ -8,7 +8,7 @@ csrf = CSRFProtect(app)
 
 @app.route("/")
 def home():
-    return "Hello from DevSecOps project!"
+    return "Hello from DevSecOps project! New v2"
 
 if __name__ == "__main__":
     debug = os.environ.get("FLASK_DEBUG") == "1"
